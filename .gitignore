@@ -1,0 +1,29 @@
+﻿# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET build files
+**/bin/
+**/obj/
+**/publish/
+**/publish-selfcontained/
+
+# Sensitive configuration
+ASP-CORE/SourceCode/**/appsettings.json
+ASP-CORE/SourceCode/**/appsettings.Development.json
+ASP-CORE/SourceCode/**/secrets.json
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# ASP-CORE local database and deployment files
+ASP-CORE/SourceCode/**/*.db
+ASP-CORE/SourceCode/**/*.db-shm
+ASP-CORE/SourceCode/**/*.db-wal
+ASP-CORE/SourceCode/**/Publish.zip
+
+# Environment files
+ASP-CORE/SourceCode/**/.env
+ASP-CORE/SourceCode/**/.env.*

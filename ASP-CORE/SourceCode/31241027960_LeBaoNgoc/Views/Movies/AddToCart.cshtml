@@ -1,0 +1,97 @@
+
+@model _31241027960_LeBaoNgoc.Models.HoaDon
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+<h2 class="text-center">Giỏ hàng của bạn</h2>
+
+@if (Model.ChiTietHoaDons != null && Model.ChiTietHoaDons.Any())
+{
+    <table id="cartTable" class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th class="text-center">Số lượng</th>
+                <th>Sản phẩm</th>
+                <th class="text-end">Giá</th>
+                <th class="text-end">Thành tiền</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var hoaDonChiTiet in Model.ChiTietHoaDons)
+            {
+                <tr>
+                    <td class="text-center">
+                        @hoaDonChiTiet.SoLuong
+                    </td>
+
+                    <td>
+                        @hoaDonChiTiet.MovieObj?.Title
+                    </td>
+
+                    <td class="text-end">
+                        @hoaDonChiTiet.MovieObj?.Price.ToString("N0")
+                    </td>
+
+                    <td class="text-end">
+                        @((hoaDonChiTiet.SoLuong * hoaDonChiTiet.MovieObj.Price).ToString("N0"))
+                    </td>
+
+                    <td class="text-center">
+                        <a class="btn btn-sm btn-warning"
+                           asp-controller="Movies"
+                           asp-action="RemoveFromCart"
+                           asp-route-maMovies="@hoaDonChiTiet.MaMovie">
+                            Remove
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-end">
+                    <strong>Tổng tiền:</strong>
+                </td>
+
+                <td class="text-end">
+                    <strong>@Model.TongTien.ToString("N0")</strong>
+                </td>
+
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="text-center mt-3">
+        <a class="btn btn-primary"
+           asp-controller="Movies"
+           asp-action="Index">
+            Tiếp tục mua hàng
+        </a>
+
+        <a class="btn btn-success"
+           asp-controller="Movies"
+           asp-action="Checkout">
+            Checkout now
+        </a>
+    </div>
+}
+else
+{
+    <div class="alert alert-info text-center">
+        Giỏ hàng hiện đang trống.
+    </div>
+
+    <div class="text-center">
+        <a class="btn btn-primary"
+           asp-controller="Movies"
+           asp-action="Index">
+            Quay lại danh sách phim
+        </a>
+    </div>
+}

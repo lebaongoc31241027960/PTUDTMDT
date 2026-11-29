@@ -1,0 +1,63 @@
+
+@model IEnumerable<_31241027960_LeBaoNgoc.Models.Movie>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2 class="text-center mb-4">31241027960 - Lê Bảo Ngọc</h2>
+
+<div class="container">
+
+    <div class="row grid-demo">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <img src="@item.PicturePath"
+                     alt="@item.Title"
+                     style="width: 200px; height: 200px; object-fit: cover;" />
+
+                <p>
+                    @Html.DisplayNameFor(model => model.Title):
+                    @Html.DisplayFor(modelItem => item.Title)
+                </p>
+
+                <p>
+                    @Html.DisplayNameFor(model => model.Rated):
+                    @Html.DisplayFor(modelItem => item.Rated)
+                </p>
+
+                <p>
+                    @Html.DisplayNameFor(model => model.Price):
+                    @Html.DisplayFor(modelItem => item.Price)
+                </p>
+
+                <p>
+                    @Html.DisplayNameFor(model => model.Summary):
+                    @Html.DisplayFor(modelItem => item.Summary)
+                </p>
+
+                <p>
+                    @Html.DisplayNameFor(model => model.ReleaseDate):
+                    @item.ReleaseDate.ToString("dd/MM/yyyy")
+                </p>
+
+                <p>
+                    Thể loại:
+                    @(item.GenreObj?.Name ?? "Chưa có")
+                </p>
+
+                <a class="btn btn-primary"
+                   asp-action="AddToCart"
+                   asp-route-id="@item.ID">
+                    Mua
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</div>
